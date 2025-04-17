@@ -130,7 +130,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         onInputChanged: (PhoneNumber number) {
                           setState(() {
                             _phoneNumber = number;
-                            bloc!.phone.text = number.phoneNumber.toString();
+                            // bloc!.phone.text = number.phoneNumber.toString();
                           
                           });
                         },

@@ -4,7 +4,7 @@ import 'package:king_commerce/data/product_details.dart';
 
 class Product_detailsState {
   ProductDetails? product;
-  bool inStock = false;
+  bool inStock = true;
   bool reviewSubmitLoading = false;
   bool commentSubmitLoading = false;
   bool addToCartLoading = false;

@@ -95,7 +95,7 @@ class CounterView extends StatelessWidget {
                       ),
                       DefaultButton(
                         onTap: () => bloc.add(AddToCartEvent(context: context)),
-                        enable: state.inStock,
+                        enable: true,
                         padding: EdgeInsets.symmetric(vertical: 14.r),
                         child: SizedBox(
                           width: 0.4.sw,

@@ -131,7 +131,7 @@ class _MyAppState extends State<MyApp> {
                       AppLocalizations.localizationsDelegates,
                   supportedLocales: state.supportedLocales,
                   localeListResolutionCallback: state.localeResolutionCallBack,
-                  locale: Locale('bn'),
+                  locale: Locale('ar'),
                   title: AppConstant.AppName,
                   initialRoute: AppPages.INITIAL,
                 );

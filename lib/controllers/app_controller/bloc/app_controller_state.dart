@@ -7,7 +7,7 @@ class AppControllerState {
 
   AppControllerState({this.locale=const Locale('en')});
 
-  Iterable<Locale> supportedLocales = [const Locale('en'), const Locale('bn')];
+  Iterable<Locale> supportedLocales = [const Locale('en'), const Locale('bn'),const Locale('ar')];
 
   Locale? localeResolutionCallBack(List<Locale>? locales, Iterable<Locale> supportedLocale) {
     for (Locale supportedLocale in supportedLocales) {

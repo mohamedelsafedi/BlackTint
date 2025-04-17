@@ -62,30 +62,30 @@ class SettingsPage extends StatelessWidget {
                     ],
                   )
               ),
-              sections(
-                  icon: Assets.systemSetting,
-                  title: appLanguage().system_setting,
-                  child: Column(
-                    children: [
-                      ExpansionTile(
-                        title: Text(appLanguage().change_language,style: appTheme().textTheme.bodyLarge,),
-                        children: Languages.languages.asMap().map((key, value) => MapEntry(key,
-                          ListTile(
-                            onTap: ()=> bloc!.appController!.add(ChangeLanguage(value.locale)),
-                            title: Text(value.name),
-                            leading: ClipOval(
-                              child: Image.asset(value.flag,height: 30.r,width: 30.r,fit: BoxFit.cover,),
-                            ),
-                            trailing: Visibility(
-                              visible: bloc!.appController!=null && bloc!.appController!.state.locale == value.locale,
-                              child: Icon(Icons.check_circle,color: AppColor.Primary,),
-                            ),
-                          )
-                        )).values.toList(),
-                      )
-                    ],
-                  )
-              ),
+              // sections(
+              //     icon: Assets.systemSetting,
+              //     title: appLanguage().system_setting,
+              //     child: Column(
+              //       children: [
+              //         ExpansionTile(
+              //           title: Text(appLanguage().change_language,style: appTheme().textTheme.bodyLarge,),
+              //           children: Languages.languages.asMap().map((key, value) => MapEntry(key,
+              //             ListTile(
+              //               onTap: ()=> bloc!.appController!.add(ChangeLanguage(value.locale)),
+              //               title: Text(value.name),
+              //               leading: ClipOval(
+              //                 child: Image.asset(value.flag,height: 30.r,width: 30.r,fit: BoxFit.cover,),
+              //               ),
+              //               trailing: Visibility(
+              //                 visible: bloc!.appController!=null && bloc!.appController!.state.locale == value.locale,
+              //                 child: Icon(Icons.check_circle,color: AppColor.Primary,),
+              //               ),
+              //             )
+              //           )).values.toList(),
+              //         )
+              //       ],
+              //     )
+              // ),
               sections(
                   icon: Assets.legalsSupport,
                   title: appLanguage().legals_support,

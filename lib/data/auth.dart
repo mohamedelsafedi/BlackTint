@@ -95,24 +95,24 @@ class User {
 
   User.fromJson(dynamic json) {
     id = json['id'];
-    fullName = json['full_name'];
-    phone = json['phone'];
-    email = json['email'];
-    fax = json['fax'];
-    propic = json['propic'];
-    zipCode = json['zip_code'];
-    city = json['city'];
-    cityId = json['city_id'];
-    stateId = json['state_id'];
-    country = json['country'];
-    address = json['address'];
-    balance = json['balance'];
-    reword = json['reword'];
-    emailVerified = json['email_verified'];
-    affilateCode = json['affilate_code'];
-    affilateIncome = json['affilate_income'];
-    affilateLink = json['affilate_link'];
-    ban = json['ban'];
+    fullName = json['full_name']?.toString() ?? '';
+    phone = json['phone']?.toString() ?? '';
+    email = json['email']?.toString() ?? '';
+    fax = json['fax']?.toString() ?? '';
+    propic = json['propic']?.toString() ?? '';
+    zipCode = json['zip_code']?.toString() ?? '';
+    city = json['city']?.toString() ?? '';
+    cityId = json['city_id']?.toString() ?? '';
+    stateId = json['state_id']?.toString() ?? '';
+    country = json['country']?.toString() ?? '';
+    address = json['address']?.toString() ?? '';
+    balance = json['balance']?.toString() ?? '';
+    reword = json['reword']?.toString() ?? '';
+    emailVerified = json['email_verified']?.toString() ?? '';
+    affilateCode = json['affilate_code']?.toString() ?? '';
+    affilateIncome = json['affilate_income']?.toString() ?? '';
+    affilateLink = json['affilate_link']?.toString() ?? '';
+    ban = json['ban']?.toString() ?? '';
   }
   num? id;
   String? fullName;

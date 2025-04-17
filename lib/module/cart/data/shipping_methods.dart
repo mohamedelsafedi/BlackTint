@@ -75,10 +75,10 @@ ShipData({
 
 ShipData.fromJson(dynamic json) {
     id = json['id'];
-    userId = json['user_id'];
-    title = json['title'];
-    subtitle = json['subtitle'];
-    price = json['price'];
+    userId = json['user_id']?.toString() ?? '';
+    title = json['title']?.toString() ?? '';
+    subtitle = json['subtitle']?.toString() ?? '';
+    price = json['price']?.toString() ?? '';
   }
   num? id;
   String? userId;
