@@ -1,4 +1,4 @@
-package com.addedpowerapp.devbyeslam
+package com.addedpower.app
 
 import io.flutter.embedding.android.FlutterActivity
 
