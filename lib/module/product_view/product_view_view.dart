@@ -15,7 +15,6 @@ import 'package:king_commerce/theme/app_color.dart';
 import 'package:king_commerce/utils/app_constant.dart';
 import 'package:king_commerce/utils/design_component.dart';
 import 'package:king_commerce/utils/dimension.dart';
-
 import '../../main.dart';
 import 'product_view_cubit.dart';
 import 'product_view_state.dart';
