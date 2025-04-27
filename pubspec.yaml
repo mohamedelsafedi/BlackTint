@@ -27,7 +27,7 @@ dependencies:
   smooth_page_indicator: ^1.2.0+3
   carousel_slider: ^5.0.0
   phone_form_field: ^9.2.7
-  intl_phone_number_input: 
+  # intl_phone_number_input: 
   avatars: ^3.0.2
   flutter_staggered_animations: ^1.1.1
   cached_network_image: ^3.4.1

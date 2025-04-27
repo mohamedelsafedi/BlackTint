@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:intl_phone_number_input/intl_phone_number_input.dart';
+// import 'package:intl_phone_number_input/intl_phone_number_input.dart';
 import 'package:king_commerce/Widgets/circle_button.dart';
 import 'package:king_commerce/Widgets/default_button.dart';
 import 'package:king_commerce/Widgets/default_textfield.dart';
@@ -32,8 +32,8 @@ class SignUpPage extends StatefulWidget {
 class _SignUpPageState extends State<SignUpPage> {
   SignUpBloc? bloc;
 
-  PhoneNumber _phoneNumber =
-      PhoneNumber(isoCode: 'SA'); // السعودية بشكل افتراضي
+  // PhoneNumber _phoneNumber =
+  //     PhoneNumber(isoCode: 'SA'); // السعودية بشكل افتراضي
   TextEditingController _controller = TextEditingController();
 
   @override
@@ -117,37 +117,37 @@ class _SignUpPageState extends State<SignUpPage> {
                         ),
                       ),
                       16.verticalSpace,
-                      // PhoneTextField(
-                      //   controller: bloc!.phoneController,
-                      //   label: appLanguage(context).phone_number,
-                      //   hint: appLanguage(context).phone_number,
-                      //   labelAsTitle: true,
-                      //   prefixIcon: Icon(Icons.phone_outlined,color: AppColor.Grey,)
+                      PhoneTextField(
+                        controller: bloc!.phoneController,
+                        label: appLanguage(context).phone_number,
+                        hint: appLanguage(context).phone_number,
+                        labelAsTitle: true,
+                        prefixIcon: Icon(Icons.phone_outlined,color: AppColor.Grey,)
 
-                      // ),
-                      InternationalPhoneNumberInput(
-                        
-                        onInputChanged: (PhoneNumber number) {
-                          setState(() {
-                            _phoneNumber = number;
-                            // bloc!.phone.text = number.phoneNumber.toString();
-                          
-                          });
-                        },
-                        initialValue: _phoneNumber,
-                        textFieldController: bloc!.phone,
-                        inputDecoration: InputDecoration(
-                          hintText: 'Enter phone number',
-                          border: OutlineInputBorder(),
-                        ),
-                        selectorConfig: SelectorConfig(
-                          selectorType: PhoneInputSelectorType.DIALOG,
-                          showFlags: true,
-                        ),
-                        hintText: "Enter phone number",
-                        formatInput: true,
-                        autoValidateMode: AutovalidateMode.onUserInteraction,
                       ),
+                      // InternationalPhoneNumberInput(
+                        
+                      //   onInputChanged: (PhoneNumber number) {
+                      //     setState(() {
+                      //       _phoneNumber = number;
+                      //       // bloc!.phone.text = number.phoneNumber.toString();
+                          
+                      //     });
+                      //   },
+                      //   initialValue: _phoneNumber,
+                      //   textFieldController: bloc!.phone,
+                      //   inputDecoration: InputDecoration(
+                      //     hintText: 'Enter phone number',
+                      //     border: OutlineInputBorder(),
+                      //   ),
+                      //   // selectorConfig: SelectorConfig(
+                      //   //   selectorType: PhoneInputSelectorType.DIALOG,
+                      //   //   showFlags: true,
+                      //   // ),
+                      //   hintText: "Enter phone number",
+                      //   formatInput: true,
+                      //   autoValidateMode: AutovalidateMode.onUserInteraction,
+                      // ),
                       16.verticalSpace,
                       DefaultDropDown<Country>(
                         selectedItem: state.country,
