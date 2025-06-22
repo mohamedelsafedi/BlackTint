@@ -66,8 +66,8 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
       body: <String,dynamic>{
         AppConstant.fullname: name.text,
         AppConstant.email: email.text,
-        AppConstant.phone : phone.text,
-        // AppConstant.phone: phoneController.value.international,
+        // AppConstant.phone : phone.text,
+        AppConstant.phone: phoneController.value.international,
         AppConstant.address: address.text,
         AppConstant.password: password.text,
         AppConstant.state_id: (state.states?.id ?? 0).toString(),

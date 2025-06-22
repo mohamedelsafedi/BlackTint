@@ -2,10 +2,12 @@ import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+// import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:injectable/injectable.dart';
@@ -24,6 +26,7 @@ import 'package:king_commerce/routes/app_pages.dart';
 import 'package:king_commerce/theme/app_theme.dart';
 import 'package:king_commerce/utils/app_constant.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 GlobalKey<NavigatorState> navigatorKey = GlobalKey();
 
@@ -64,6 +67,66 @@ class MyHttpOverrides extends HttpOverrides {
   }
 }
 
+Future<void> requestNotificationPermission() async {
+  // final messaging = FirebaseMessaging.instance;
+
+  // // iOS فقط
+  // await messaging.requestPermission(
+  //   alert: true,
+  //   badge: true,
+  //   sound: true,
+  // );
+
+  // Android 13+ فقط
+  if (await Permission.notification.isDenied) {
+    await Permission.notification.request();
+  }
+
+  // // طباعة التوكن (اختياري)
+  // final token = await messaging.getToken();
+  // print('FCM Token: $token');
+}
+// final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+//     FlutterLocalNotificationsPlugin();
+
+Future<void> setupFirebaseNotifications() async {
+  // await Firebase.initializeApp();
+
+  // FirebaseMessaging messaging = FirebaseMessaging.instance;
+
+  // // طلب الإذن من المستخدم
+  // NotificationSettings settings = await messaging.requestPermission(
+  //   alert: true,
+  //   announcement: false,
+  //   badge: true,
+  //   carPlay: false,
+  //   criticalAlert: false,
+  //   provisional: false,
+  //   sound: true,
+  // );
+
+  // print('User granted permission: ${settings.authorizationStatus}');
+
+  // إعداد قناة التنبيهات
+  // const AndroidNotificationChannel channel = AndroidNotificationChannel(
+  //   'high_importance_channel',
+  //   'High Importance Notifications',
+  //   description: 'This channel is used for important notifications.',
+  //   importance: Importance.high,
+  // );
+
+  // await flutterLocalNotificationsPlugin
+  //     .resolvePlatformSpecificImplementation<
+  //         AndroidFlutterLocalNotificationsPlugin>()
+  //     ?.createNotificationChannel(channel);
+
+  await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
+    alert: true,
+    badge: true,
+    sound: true,
+  );
+}
+
 void main() async {
   runZonedGuarded<Future<void>>(() async {
     HttpOverrides.global = MyHttpOverrides();
@@ -73,7 +136,10 @@ void main() async {
     await GetStorage.init();
     configureInjection(env: Environment.dev);
 
+    // Request notification permission
+    await requestNotificationPermission();
     Bloc.observer = AppBlocObserver();
+
     runApp(const MyApp());
   }, (error, stack) {
     log(error.runtimeType.toString());
