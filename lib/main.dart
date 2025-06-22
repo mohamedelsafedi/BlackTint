@@ -25,7 +25,6 @@ import 'package:king_commerce/theme/app_theme.dart';
 import 'package:king_commerce/utils/app_constant.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-
 GlobalKey<NavigatorState> navigatorKey = GlobalKey();
 
 BuildContext get appContext => navigatorKey.currentContext!;

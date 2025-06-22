@@ -2,14 +2,14 @@
 
 class URL {
     // https://addedpower.store/api/front/sliders
-    static const String baseUrl = "https://addedpower.store/";
+    // https://cleandemo.geniusocean.net/auto-parts/
+    static const String baseUrl = "https://cleandemo.geniusocean.net/auto-parts/";
 
     static const String settings = '${baseUrl}api/front/settings?name=generalsettings';
     static const String pageSettings = '${baseUrl}api/front/settings?name=pagesettings';
     static const String currencies = '${baseUrl}api/front/currencies';
     static const String countries = '${baseUrl}api/front/get/countries';
     static const int paginate = 16;
-
     static const String signIn = '${baseUrl}api/user/login';
     static const String signUp = '${baseUrl}api/user/registration';
     static const String refreshToken = '${baseUrl}api/user/refresh/token';
