@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -156,6 +158,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         items: state.countries.data ?? [],
                         compareFn: (c1, c2) => c1.id == c2.id,
                         onChanged: (data) {
+                          log("data : ${data?.countryName}");
                           state.country = data;
                           state.cities = null;
                           state.states = null;

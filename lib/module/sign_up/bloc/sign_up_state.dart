@@ -18,6 +18,7 @@ class SignUpState {
   }
 
   SignUpState clone({bool? rememberMe,PageState? state}) {
+    
     return SignUpState(
       rememberMe: rememberMe ?? this.rememberMe,
       pageState: state ?? pageState,

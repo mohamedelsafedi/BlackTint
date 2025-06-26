@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -62,6 +63,7 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
       return;
     } 
     emit(state.clone(state: PageState.Loading));
+    log("Result: ${ state.country?.countryName }");
     await repository.postSignUp(
       body: <String,dynamic>{
         AppConstant.fullname: name.text,

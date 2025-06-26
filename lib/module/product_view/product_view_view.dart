@@ -44,7 +44,7 @@ class _SingleProductState extends State<SingleProduct> with AutomaticKeepAliveCl
     final bloc = BlocProvider.of<ProductViewCubit>(context);
 
     return Card(
-        margin: widget.margin ?? EdgeInsets.only(left: widget.index%2 == 0 ? 16.r : 0, right: widget.index%2 == 0 ? 0 : 16.r),
+        margin: widget.margin ?? EdgeInsets.only(left: widget.index%2 == 0 ? 8.r : 0, right: widget.index%2 == 0 ? 0 :8.r),
         elevation: Dimension.cardElevation,
         shape: DesignComponent.cardShape(),
         clipBehavior: Clip.antiAlias,

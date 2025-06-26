@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -107,9 +109,17 @@ class CheckoutPage extends StatelessWidget {
                   DefaultButton(
                     isLoading: state.placeOrderLoading,
                     onTap: (){
+                      // log("HHHHHH");
                       if(state.currentPage == 0){
-                        if(state.countries != null) bloc.add(ChangeTabEvent(1));
+                        log("Countries:  ${state.countries?.status}");
+                       
+                        if(state.countries != null) 
+                        {
+                           log("HHHHHH");
+                          bloc.add(ChangeTabEvent(1));
+                        }
                       } else {
+                        // log("HHHHHH");
                         bloc.add(ChangeTabEvent(1));
                       }
                     },

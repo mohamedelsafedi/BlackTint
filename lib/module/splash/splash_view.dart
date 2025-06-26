@@ -20,10 +20,10 @@ class SplashPage extends StatelessWidget {
     final bloc = BlocProvider.of<SplashBloc>(context);
 
     return Scaffold(
-      //backgroundColor: AppColor.Primary,
+      backgroundColor: Colors.white,
       body: AppBackground(
         child: Center(
-          child: Image.asset(Assets.appLogo,height: 0.7.sw,width: 0.7.sw,),
+          child: Image.asset(Assets.appLogo1,height: 0.7.sw,width: 0.7.sw,),
         ),
       ),
     );

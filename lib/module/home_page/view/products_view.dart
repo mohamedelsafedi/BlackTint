@@ -89,25 +89,28 @@ class _ProductsViewState extends State<ProductsView> with AutomaticKeepAliveClie
   }
 
   Widget productsSection(Products? products){
-    return products!=null ? StaggeredGridView.countBuilder(
-      crossAxisCount: 4,
-      itemCount: products.data?.data?.length ?? 0,
-      shrinkWrap: true,
-      padding: EdgeInsets.zero,
-      physics: const NeverScrollableScrollPhysics(),
-      itemBuilder: (BuildContext context, int index) {
-        return GridAnimation(
-          column: 2,
-          index: index,
-          child: SingleProduct(
-            product: products.data!.data![index],
-            index: index
-          )
-        );
-      },
-      staggeredTileBuilder: (int index) => const StaggeredTile.fit(2),
-      mainAxisSpacing: 12.0.r,
-      crossAxisSpacing: 12.0.r,
+    return products!=null ? Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+      child: StaggeredGridView.countBuilder(
+        crossAxisCount: 4,
+        itemCount: products.data?.data?.length ?? 0,
+        shrinkWrap: true,
+        padding: EdgeInsets.zero,
+        physics: const NeverScrollableScrollPhysics(),
+        itemBuilder: (BuildContext context, int index) {
+          return GridAnimation(
+            column: 2,
+            index: index,
+            child: SingleProduct(
+              product: products.data!.data![index],
+              index: index
+            )
+          );
+        },
+        staggeredTileBuilder: (int index) => const StaggeredTile.fit(2),
+        mainAxisSpacing: 12.0.r,
+        // crossAxisSpacing: 12.0.r,
+      ),
     ) : const SizedBox.shrink();
   }
 }
