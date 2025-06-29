@@ -5,7 +5,7 @@ class Assets {
   //Assets
   static String get banner => 'assets/banner'.png;
   static String get ecommerce => 'assets/ecommerce'.png;
-  static String get appLogo => 'assets/appLogo.png';
+  static String get appLogo => 'assets/app1.png';
   static String get appLogo1 => 'assets/logo1.png';
   
 

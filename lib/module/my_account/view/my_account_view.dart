@@ -193,7 +193,7 @@ class _MyAccountPageState extends State<MyAccountPage> with AutomaticKeepAliveCl
                                   child: SvgPicture.asset(bloc!.options[index].icon,color: AppColor.Text_Color,height: 24.r,width: 24.r,),
                                 ),
                                 title: Text(bloc!.options[index].name,style: appTheme(context).textTheme.headlineLarge,),
-                                trailing: Icon(Icons.keyboard_arrow_right_rounded,color: AppColor.Grey,),
+                                trailing: Icon(Icons.keyboard_arrow_left,color: AppColor.Grey,),
                               );
                             }
                           ),

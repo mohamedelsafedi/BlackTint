@@ -92,12 +92,16 @@ class CheckoutBloc extends Bloc<CheckoutEvent, CheckoutState> {
     address.text = state.auth?.data?.user?.address ?? '';
     postalCode.text = state.auth?.data?.user?.zipCode ?? '';
 
+    log("***********");
+    log("${state.auth?.data?.user?.country}");
+     log("***********");
+
     cartBloc = event.context.read<CartBloc>();
     arguments = settings(event.context).arguments as Map<String, dynamic>;
 
     emit(state.clone(
-      selectedShipping: state.ways[0],
-      selectedShippingCountry: CountryPickerUtils.getCountryByName(state.auth?.data?.user?.country ?? AppConstant.defaultCountry),
+      selectedShipping: state.ways[0], //state.auth?.data?.user?.country ??
+      selectedShippingCountry: CountryPickerUtils.getCountryByName('Saudi Arabia'), //state.auth?.data?.user?.country ?? AppConstant.defaultCountry
     ));
     await repository.getCountries(
       onSuccess: (data){

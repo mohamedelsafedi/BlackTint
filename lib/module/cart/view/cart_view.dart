@@ -430,6 +430,7 @@ class _CartPageState extends State<CartPage>{
   }
 
   void goToCheckOutPage(CartState state) {
+    // log();
     if(!bloc!.formKey.currentState!.validate()) return;
     try{
       if((state.settings!.data!.multipleShipping ?? '0') == '0'){
