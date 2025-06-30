@@ -336,9 +336,12 @@ class CheckoutBloc extends Bloc<CheckoutEvent, CheckoutState> {
       "affilate_user": ''
     };
     body.addAll(arguments[AppConstant.data] as Map<String, String>);
+
+    log('START.............');
     await repository.checkout(
       body: body,
       onSuccess: (data){
+        log("RESULT : ${data.toString()}");
         goForPayment(data);
       },
       onError: (data){
@@ -351,7 +354,7 @@ class CheckoutBloc extends Bloc<CheckoutEvent, CheckoutState> {
 
   void goForPayment(data) async{
     goAndReplacePage(Routes.PAYMENT_PAGE, arguments: {
-      AppConstant.url:data[AppConstant.data],
+      AppConstant.url:data[AppConstant.redirect_url], //AppConstant.url
     });
   }
 

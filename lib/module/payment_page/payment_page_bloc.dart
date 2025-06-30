@@ -27,17 +27,25 @@ class PaymentPageBloc extends Bloc<PaymentPageEvent, PaymentPageState> {
 
   void _init(InitEvent event, Emitter<PaymentPageState> emit) async {
     arguments = settings(event.context).arguments;
+
+    final String? url = arguments?[AppConstant.url];
+    final String token = state.auth?.data?.token ?? '';
+
+    if (url == null || url.isEmpty) {
+      debugPrint("❌ PaymentPageBloc: redirect_url is null or empty.");
+      return;
+    }
+
     controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..addJavaScriptChannel('Print', onMessageReceived: (JavaScriptMessage message) {
-        Map<String,dynamic> data=jsonDecode(message.message);
+      ..addJavaScriptChannel('Print',
+          onMessageReceived: (JavaScriptMessage message) {
+        Map<String, dynamic> data = jsonDecode(message.message);
         showSuccessDialog(data);
       })
       ..setNavigationDelegate(
         NavigationDelegate(
-          onProgress: (int progress) {
-            // Update loading bar.
-          },
+          onProgress: (int progress) {},
           onPageStarted: (String url) {
             add(PageLoadEvent(PageState.Loading));
           },
@@ -49,40 +57,50 @@ class PaymentPageBloc extends Bloc<PaymentPageEvent, PaymentPageState> {
             return NavigationDecision.navigate;
           },
         ),
-      )..loadRequest(
-          Uri.parse(arguments[AppConstant.url]),
-          headers: {'Authorization':'Bearer ${state.auth!.data!.token}'}
+      )
+      ..loadRequest(
+        Uri.parse(url),
+        headers: {'Authorization': 'Bearer $token'},
       );
-    emit(state.clone(
-        webUrl: arguments[AppConstant.url]
-    ));
+
+    emit(state.clone(webUrl: url));
   }
 
-  FutureOr<void> _loadPage(PageLoadEvent event, Emitter<PaymentPageState> emit) {
+  FutureOr<void> _loadPage(
+      PageLoadEvent event, Emitter<PaymentPageState> emit) {
     emit(state.clone(pageState: event.pageState));
   }
 
   void showSuccessDialog(Map<String, dynamic> data) async {
-    if (data['status']) appContext.read<CartBloc>().add(CartEvent.ClearAllEvent());
+    if (data['status'])
+      appContext.read<CartBloc>().add(CartEvent.ClearAllEvent());
     await showDialog(
         context: appContext,
         barrierDismissible: false,
         builder: (BuildContext context) {
           return DefaultDialog(
             barrierDismissible: false,
-            title: data['status'] ? appLanguage().success : appLanguage().failed,
+            title:
+                data['status'] ? appLanguage().success : appLanguage().failed,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(data['data'], style: appTheme().textTheme.bodyLarge,),
+                Text(
+                  data['data'],
+                  style: appTheme().textTheme.bodyLarge,
+                ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     TextButton(
-                      child: Text(appLanguage().ok, style: appTheme().textTheme.headlineSmall!.copyWith(
-                          color: AppColor.Green
-                      ),),
+                      child: Text(
+                        appLanguage().ok,
+                        style: appTheme()
+                            .textTheme
+                            .headlineSmall!
+                            .copyWith(color: AppColor.Green),
+                      ),
                       onPressed: () {
                         backPage();
                         if (data['status']) {
@@ -95,7 +113,6 @@ class PaymentPageBloc extends Bloc<PaymentPageEvent, PaymentPageState> {
               ],
             ),
           );
-        }
-    );
+        });
   }
 }

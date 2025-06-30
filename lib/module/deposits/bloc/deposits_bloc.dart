@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:king_commerce/app_helper/enums.dart';
@@ -60,8 +61,9 @@ class DepositsBloc extends Bloc<DepositsEvent, DepositsState> {
   }
 
   Future goForPayment(String url) async {
+    log("Deposit to: ${url}");
     var response = await goToPage(Routes.PAYMENT_PAGE, arguments: {
-      AppConstant.url:url,
+      AppConstant.url:url, //AppConstant.url:url,
     });
     add(InitEvent());
   }

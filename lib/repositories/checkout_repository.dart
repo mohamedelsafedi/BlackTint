@@ -58,4 +58,16 @@ class CheckoutRepository{
     );
   }
 
+  Future checkoutTest({required Map<String,String> body, required Function(dynamic) onSuccess,required Function(Map<String,dynamic>) onError}) async {
+    await apiClient.Request(
+      url: URL.checkout,
+      method: Method.POST,
+      body: body,
+      onSuccess: onSuccess,
+      onError: onError
+    );
+  }
+
+  
+
 }

@@ -71,5 +71,5 @@ class URL {
     static const String checkCoupon = '${baseUrl}api/front/get/coupon-code?coupon=';
     static const String getShippingMethods = '${baseUrl}api/front/vendor/wise/shipping-packaging?vendor_ids=';
     static const String getAllShippingMethods = '${baseUrl}api/front/get-shipping-packaging';
-    static const String checkout = '${baseUrl}api/front/checkout';
+    static const String checkout = '${baseUrl}api/front/checkout'; //api/front/checkout
 }

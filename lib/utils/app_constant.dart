@@ -63,6 +63,7 @@ class AppConstant{
   static const search='search';
 
   static const url = 'url';
+  static const redirect_url = 'redirect_url';
 
   static const comment_id='comment_id';
   static const reply='reply';

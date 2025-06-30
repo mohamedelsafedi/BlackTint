@@ -109,7 +109,7 @@ class CheckoutPage extends StatelessWidget {
                   DefaultButton(
                     isLoading: state.placeOrderLoading,
                     onTap: (){
-                      // log("HHHHHH");
+                      log("NNOOOOOOOOO");
                       if(state.currentPage == 0){
                         log("Countries:  ${state.countries?.status}");
                        
