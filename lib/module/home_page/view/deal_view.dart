@@ -23,66 +23,87 @@ class DealView extends StatelessWidget {
     );
   }
 
-  Widget mainView(BuildContext context,HomePageState state){
-    bloc ??= BlocProvider.of<HomePageBloc>(context);
-    return state.deal!=null ? Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.r),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          16.verticalSpace,
-          Text(appLanguage(context).deal_of_the_day.toUpperCase(),style: appTheme(context).textTheme.headlineLarge!.copyWith(
-              fontWeight: Dimension.textMedium,
-            ),
-          ),
-          8.verticalSpace,
-          Text(state.deal!.data!.title!,style: appTheme(context).textTheme.headlineLarge!.copyWith(
-              fontSize: 24.sm,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          8.verticalSpace,
-          Text(
-            state.deal!.data!.dealDetails!,
-            style: appTheme(context).textTheme.bodyMedium,
-            textAlign: TextAlign.center,
-          ),
-          Stack(
-            children: [
-              CachedImage(
-                imageUrl: state.deal!.data!.image,
-                width: 1.sw,
+Widget mainView(BuildContext context, HomePageState state) {
+  bloc ??= BlocProvider.of<HomePageBloc>(context);
+
+  final dealData = state.deal?.data;
+
+  final hasValidDeal = dealData != null &&
+      dealData.dealDetails != null &&
+      dealData.dealDetails!.isNotEmpty &&
+      dealData.title != null &&
+      dealData.image != null &&
+      dealData.link != null &&
+      dealData.time != null;
+
+  if (!hasValidDeal) return Container();
+
+  return Padding(
+    padding: EdgeInsets.symmetric(horizontal: 16.r),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        16.verticalSpace,
+        Text(
+          appLanguage(context).deal_of_the_day.toUpperCase(),
+          style: appTheme(context).textTheme.headlineLarge!.copyWith(
+                fontWeight: Dimension.textMedium,
               ),
-              Positioned(
-                  bottom: 16.r,
-                  right: 0,
-                  child: DefaultButton(
-                    onTap: (){
-                      Helper.goBrowser(state.deal!.data!.link);
-                    },
-                    padding: EdgeInsets.symmetric(horizontal: 16.r,vertical: 10.r),
-                    backgroundColor: AppColor.Grey2,
-                    child: Text(appLanguage(context).shop_now,style: appTheme(context).textTheme.bodyMedium!.copyWith(
-                      color: AppColor.White
-                    ),)
-                  )
-              )
-            ],
-          ),
-          SlideCountdownSeparated(
-            duration: daysBetween(state.deal!.data!.time!),
-            padding: EdgeInsets.symmetric(horizontal: 4.r,vertical: 8.r),
-            width: 40.r,
-            height: 40.r,
-            decoration: BoxDecoration(
-              color: AppColor.Primary,
-              borderRadius: BorderRadius.circular(4.r)
+        ),
+        8.verticalSpace,
+        Text(
+          dealData.title!,
+          style: appTheme(context).textTheme.headlineLarge!.copyWith(
+                fontSize: 24.sm,
+              ),
+          textAlign: TextAlign.center,
+        ),
+        8.verticalSpace,
+        Text(
+          dealData.dealDetails!,
+          style: appTheme(context).textTheme.bodyMedium,
+          textAlign: TextAlign.center,
+        ),
+        Stack(
+          children: [
+            CachedImage(
+              imageUrl: dealData.image!,
+              width: 1.sw,
             ),
-          )
-        ],
-      ),
-    ) : Container();
-  }
+            Positioned(
+              bottom: 16.r,
+              right: 0,
+              child: DefaultButton(
+                onTap: () {
+                  Helper.goBrowser(dealData.link!);
+                },
+                padding: EdgeInsets.symmetric(
+                    horizontal: 16.r, vertical: 10.r),
+                backgroundColor: AppColor.Grey2,
+                child: Text(
+                  appLanguage(context).shop_now,
+                  style: appTheme(context).textTheme.bodyMedium!.copyWith(
+                        color: AppColor.White,
+                      ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        SlideCountdownSeparated(
+          duration: daysBetween(dealData.time!),
+          padding: EdgeInsets.symmetric(horizontal: 4.r, vertical: 8.r),
+          width: 40.r,
+          height: 40.r,
+          decoration: BoxDecoration(
+            color: AppColor.Primary,
+            borderRadius: BorderRadius.circular(4.r),
+          ),
+        ),
+      ],
+    ),
+  );
+}
 
   Duration daysBetween(String to) {
     DateTime from = DateTime.now();

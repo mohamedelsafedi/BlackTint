@@ -1,0 +1,2 @@
+D:/Sudia Arabia Work/Work Apps/Black Tint/Files/android/app/.cxx/RelWithDebInfo/5b1b5f3l/x86_64/CMakeFiles/edit_cache.dir
+D:/Sudia Arabia Work/Work Apps/Black Tint/Files/android/app/.cxx/RelWithDebInfo/5b1b5f3l/x86_64/CMakeFiles/rebuild_cache.dir

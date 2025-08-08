@@ -1,0 +1,2 @@
+D:/Sudia Arabia Work/Work Apps/Added Power/Files/android/app/.cxx/RelWithDebInfo/6w136v45/armeabi-v7a/CMakeFiles/edit_cache.dir
+D:/Sudia Arabia Work/Work Apps/Added Power/Files/android/app/.cxx/RelWithDebInfo/6w136v45/armeabi-v7a/CMakeFiles/rebuild_cache.dir

@@ -3,7 +3,8 @@
 class URL {
     // https://addedpower.store/api/front/sliders
     // https://cleandemo.geniusocean.net/auto-parts/
-    static const String baseUrl = "https://addedpower.store/";
+    // https://addedpower.store/
+    static const String baseUrl = "https://blacktint.store/";
 
     static const String settings = '${baseUrl}api/front/settings?name=generalsettings';
     static const String pageSettings = '${baseUrl}api/front/settings?name=pagesettings';

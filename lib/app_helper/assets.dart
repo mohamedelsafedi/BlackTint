@@ -5,13 +5,10 @@ class Assets {
   //Assets
   static String get banner => 'assets/banner'.png;
   static String get ecommerce => 'assets/ecommerce'.png;
-  static String get appLogo => 'assets/app1.png';
-  static String get appLogo1 => 'assets/logo1.png';
+  static String get appLogo => 'assets/BLACK TINT LOGO2.png';
+  static String get appLogo1 => 'assets/BLACK TINT LOGO2-background.png';
   
-
   
-
-
   //Images
   static String get loading => 'assets/images/loading'.gif;
   static String get empty => 'assets/images/empty'.png;

@@ -42,8 +42,8 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
 
   void _init(InitEvent event, Emitter<SignInState> emit) async {
     if (kDebugMode) {
-      email.text = 'user@gmail.com';
-      password.text = '1234';
+      email.text = '';
+      password.text = '';
     }
     arguments = settings(event.context).arguments;
     if(arguments!=null) {

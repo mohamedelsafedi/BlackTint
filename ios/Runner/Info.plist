@@ -5,7 +5,7 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>$(DEVELOPMENT_LANGUAGE)</string>
     <key>CFBundleDisplayName</key>
-    <string>Added Power</string>
+    <string>BLACK TINT</string>
     <key>CFBundleExecutable</key>
     <string>$(EXECUTABLE_NAME)</string>
     <key>CFBundleIdentifier</key>
@@ -89,7 +89,6 @@
       <string>sms</string>
       <string>tel</string>
     </array>
-
     <key>FirebaseAppDelegateProxyEnabled</key>
     <false/>
     <key>UIBackgroundModes</key>
