@@ -32,6 +32,8 @@ class MyAccountBloc extends Bloc<MyAccountEvent, MyAccountState> {
     Option(name: appLanguage().disputes, icon: Assets.dispute,route: Routes.DISPUTES,arguments: {AppConstant.page : Routes.DISPUTES}),
     Option(name: appLanguage().tickets, icon: Assets.tickets,route: Routes.DISPUTES,arguments: {AppConstant.page : appLanguage().tickets}),
     Option(name: appLanguage().settings, icon: Assets.settings,route: Routes.SETTINGS),
+     Option(name: appLanguage().delete_account, icon: Assets.delete),
+       
     Option(name: appLanguage().logout, icon: Assets.logout),
   ];
   
@@ -39,6 +41,7 @@ class MyAccountBloc extends Bloc<MyAccountEvent, MyAccountState> {
     on<InitEvent>(_init);
     on<SetAuthData>(_setAuth);
     on<LogoutEvent>(_logOut);
+    on<DeleteAccountEvent>(_deleteAccount); // ✅ جديد
   }
 
   @override
@@ -71,5 +74,20 @@ class MyAccountBloc extends Bloc<MyAccountEvent, MyAccountState> {
         }
     );
     refreshController.refreshCompleted();
+  }
+
+  Future<void> _deleteAccount(
+      DeleteAccountEvent event, Emitter<MyAccountState> emit) async {
+         ShareHelper.logOut();
+        emit(state.init());
+    // await userRepository.deleteAccount(
+    //   onSuccess: (data) {
+    //     ShareHelper.logOut();
+    //     emit(state.init());
+    //   },
+    //   onError: (error) {
+    //     // اعرض Snackbar أو Toast بالخطأ
+    //   },
+    // );
   }
 }

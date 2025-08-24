@@ -7,6 +7,9 @@ class Assets {
   static String get ecommerce => 'assets/ecommerce'.png;
   static String get appLogo => 'assets/BLACK TINT LOGO2.png';
   static String get appLogo1 => 'assets/BLACK TINT LOGO2-background.png';
+
+    static String get delete => 'assets/icons/icons8-delete'.svg;
+
   
   
   //Images

@@ -20,6 +20,7 @@ class URL {
     static const String resetPassword = '${baseUrl}api/user/forgot';
     static const String resetPasswordSubmit = '${baseUrl}api/user/forgot/submit';
     static const String changePassword = '${baseUrl}api/user/password/update';
+    static const String deleteAccount = '${baseUrl}api/user/delete';
 
 
     static const String sliders = '${baseUrl}api/front/sliders';

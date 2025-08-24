@@ -35,6 +35,11 @@
   "products": "المنتجات",
   "source": "المصدر",
   "views": "عرض(ات)",
+
+  "delete_account": "حذف الحساب",
+  "are_you_sure_you_want_to_delete_account": "هل أنت متأكد أنك تريد حذف الحساب؟",
+
+
   "view_all_products": "عرض جميع المنتجات",
   "no_subcategories": "لا توجد فئات فرعية",
   "no_child_categories": "لا توجد فئات فرعية",

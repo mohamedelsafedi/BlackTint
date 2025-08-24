@@ -118,15 +118,15 @@ class _SignUpPageState extends State<SignUpPage> {
                           color: AppColor.Grey,
                         ),
                       ),
-                      16.verticalSpace,
-                      PhoneTextField(
-                        controller: bloc!.phoneController,
-                        label: appLanguage(context).phone_number,
-                        hint: appLanguage(context).phone_number,
-                        labelAsTitle: true,
-                        prefixIcon: Icon(Icons.phone_outlined,color: AppColor.Grey,)
+                      // 16.verticalSpace,
+                      // PhoneTextField(
+                      //   controller: bloc!.phoneController,
+                      //   label: appLanguage(context).phone_number,
+                      //   hint: appLanguage(context).phone_number,
+                      //   labelAsTitle: true,
+                      //   prefixIcon: Icon(Icons.phone_outlined,color: AppColor.Grey,)
 
-                      ),
+                      // ),
                       // InternationalPhoneNumberInput(
                         
                       //   onInputChanged: (PhoneNumber number) {

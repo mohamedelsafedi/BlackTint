@@ -58,6 +58,11 @@
     "order_details": "تفاصيل الطلب",
     "order_tracking": "تتبع الطلب",
     "change_password": "تغيير كلمة المرور",
+
+
+    "delete_account": "حذف الحساب",
+    "are_you_sure_you_want_to_delete_account": "هل أنت متأكد أنك تريد حذف الحساب؟",
+
     "transactions": "المعاملات",
     "withdraw": "سحب",
     "add_withdraw": "إضافة سحب",

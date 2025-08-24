@@ -77,4 +77,20 @@ class UserRepository{
         }
     );
   }
+
+  Future deleteAccount({
+  required Function(dynamic) onSuccess,
+  required Function(Map<String,dynamic>) onError,
+}) async {
+  await apiClient.Request(
+    url: URL.deleteAccount,   // 👈 لازم تضيفه في ملف URL.dart
+    method: Method.DELETE,    // أو POST لو الـ API بتاعك بيستخدم POST
+    onSuccess: (Map<String,dynamic> data) {
+      onSuccess(data);
+    },
+    onError: (Map<String,dynamic> data) {
+      onError(data);
+    },
+  );
+}
 }

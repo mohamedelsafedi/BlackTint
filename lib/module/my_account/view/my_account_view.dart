@@ -179,10 +179,17 @@ class _MyAccountPageState extends State<MyAccountPage> with AutomaticKeepAliveCl
                             itemBuilder: (listContext,index){
                               return ListTile(
                                 onTap: (){
-                                  if(index == bloc!.options.length-1){
+                                    if (bloc!.options[index].name ==
+                                      appLanguage().delete_account) {
+                                    deleteAccount(); // ✅ function
+                                  } else if (index ==
+                                      bloc!.options.length - 1) {
                                     logOut();
-                                  } else if(bloc!.options[index].route!=null){
-                                    goToPage(bloc!.options[index].route!,arguments: bloc!.options[index].arguments);
+                                  } else if (bloc!.options[index].route !=
+                                      null) {
+                                    goToPage(bloc!.options[index].route!,
+                                        arguments:
+                                            bloc!.options[index].arguments);
                                   }
                                 },
                                 leading: Container(
@@ -264,6 +271,27 @@ class _MyAccountPageState extends State<MyAccountPage> with AutomaticKeepAliveCl
             Navigator.pop(context);
             if (state) {
               bloc!.add(LogoutEvent());
+            }
+          },
+        );
+      },
+    );
+  }
+
+  void deleteAccount() {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return DefaultDialog(
+          title: appLanguage().delete_account,
+          child: Text(
+            appLanguage().are_you_sure_you_want_to_delete_account,
+            style: appTheme().textTheme.bodyLarge,
+          ),
+          onButtonClick: (state) {
+            Navigator.pop(context);
+            if (state) {
+              bloc!.add(DeleteAccountEvent()); // ✅
             }
           },
         );

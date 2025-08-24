@@ -15,6 +15,13 @@
   "new_password_and_confirm_password_are_not_same": "New Password and Confirm Password are not same.",
   "remember_me": "Remember me",
   "forgot_your_password": "Forgot your password",
+
+
+    "delete_account": "Delete Account",
+  "are_you_sure_you_want_to_delete_account": "Are you sure you want to delete your account?",
+
+
+
   "or": "Or",
   "ok": "Ok",
   "no": "No",
